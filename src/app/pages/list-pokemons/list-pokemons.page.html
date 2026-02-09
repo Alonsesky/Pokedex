@@ -5,7 +5,26 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <pre>
-    {{pokemons | json}}
-  </pre>
+  <ion-grid fixed>
+    <ion-row>
+      @for(pokemon of pokemons; track pokemon.id){
+        <ion-col size="4" size-md="3" class="pokemon-col">
+          <ion-img [src]="pokemon.sprite"/>
+          <ion-text>
+            <p class="pokemon-name">{{ pokemon.name }}</p>
+          </ion-text>
+        <!--Type pokemon-->
+          <div class="pokemon-types">
+            @for (type of pokemon.type; track type.name) {
+              <ion-img
+                class="type-gif"
+                [src]="getTypeGifSrc(type.name)"
+                [alt]="'type ' + type">
+              </ion-img>
+            }
+          </div>
+        </ion-col>
+      }
+      </ion-row>
+  </ion-grid>
 </ion-content>

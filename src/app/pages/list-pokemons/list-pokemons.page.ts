@@ -1,6 +1,6 @@
 import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { IonContent, IonHeader, IonTitle, IonToolbar, LoadingController } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, LoadingController, IonGrid, IonCol, IonRow, IonImg, IonText, IonBadge } from '@ionic/angular/standalone';
 import { IPokemon } from 'src/app/models/pokemon.model';
 import { PokemonService } from 'src/app/services/pokemon.service';
 
@@ -10,7 +10,7 @@ import { PokemonService } from 'src/app/services/pokemon.service';
   templateUrl: './list-pokemons.page.html',
   styleUrls: ['./list-pokemons.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, JsonPipe]
+  imports: [IonBadge, IonText, IonImg, IonRow, IonCol, IonGrid, IonContent, IonHeader, IonTitle, IonToolbar ]
 })
 export class ListPokemonsPage {
 
@@ -46,6 +46,11 @@ export class ListPokemonsPage {
       }, 1500);
     }
   }
+
+  getTypeGifSrc(type: string): string {
+  const file = (type ?? '').toLowerCase().trim();
+  return `/assets/type-pokemon/${file}.gif`;
+}
 
 
 
