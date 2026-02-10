@@ -1,6 +1,21 @@
 import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { IonContent, IonHeader, IonTitle, IonToolbar, LoadingController, IonGrid, IonCol, IonRow, IonImg, IonText, IonBadge } from '@ionic/angular/standalone';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+   LoadingController,
+   IonGrid,
+   IonCol,
+   IonRow,
+   IonImg,
+   IonText,
+   IonInfiniteScroll,
+   IonInfiniteScrollContent,
+   InfiniteScrollCustomEvent,
+
+  } from '@ionic/angular/standalone';
 import { IPokemon } from 'src/app/models/pokemon.model';
 import { PokemonService } from 'src/app/services/pokemon.service';
 
@@ -10,7 +25,7 @@ import { PokemonService } from 'src/app/services/pokemon.service';
   templateUrl: './list-pokemons.page.html',
   styleUrls: ['./list-pokemons.page.scss'],
   standalone: true,
-  imports: [IonBadge, IonText, IonImg, IonRow, IonCol, IonGrid, IonContent, IonHeader, IonTitle, IonToolbar ]
+  imports: [IonInfiniteScrollContent, IonInfiniteScroll, IonText, IonImg, IonRow, IonCol, IonGrid, IonContent, IonHeader, IonTitle, IonToolbar ]
 })
 export class ListPokemonsPage {
 
@@ -25,15 +40,18 @@ export class ListPokemonsPage {
     this.morePokemon();
   }
 
-  async morePokemon() {
+  async morePokemon(event?: InfiniteScrollCustomEvent) {
     const promisePokemons = this.pokemonService.getPokemons();
     if (promisePokemons) {
 
-      const loading = await this.loadingCtrl.create({
-        message: 'Cargando...',
-      });
+      let loading: any;
+      if (!event) {
+        loading = await this.loadingCtrl.create({
+          message: 'Cargando...',
+        });
 
-      loading.present();
+        loading.present();
+      }
 
       setTimeout(() => {
         promisePokemons.then((pokemons:IPokemon[]) => {
@@ -41,16 +59,18 @@ export class ListPokemonsPage {
         }).catch(error =>{
 
         }).finally(() => {
-          loading.dismiss();
+          loading?.dismiss();
+
+          event?.target.complete();
         })
-      }, 1500);
+      }, 500);
     }
   }
 
   getTypeGifSrc(type: string): string {
-  const file = (type ?? '').toLowerCase().trim();
-  return `/assets/type-pokemon/${file}.gif`;
-}
+    const file = (type ?? '').toLowerCase().trim();
+    return `/assets/type-pokemon/${file}.gif`;
+  }
 
 
 

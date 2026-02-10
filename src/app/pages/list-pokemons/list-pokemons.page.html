@@ -1,6 +1,6 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>list-pokemons</ion-title>
+    <ion-title>Pokemon</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -27,4 +27,7 @@
       }
       </ion-row>
   </ion-grid>
+  <ion-infinite-scroll (ionInfinite)="morePokemon($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
 </ion-content>

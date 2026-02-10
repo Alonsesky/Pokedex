@@ -9,7 +9,7 @@ import { IPokemon, IType } from '../models/pokemon.model';
 export class PokemonService {
   // URL API POKEAPI
   private readonly URL_BASE = 'https://pokeapi.co/api/v2/pokemon';
-  private nextUrl = `${this.URL_BASE}?limit=20&offset=0`
+  private nextUrl = `${this.URL_BASE}?limit=40&offset=0`
 
   async getPokemons(): Promise<IPokemon[]> {
     if (!this.nextUrl) return [];
