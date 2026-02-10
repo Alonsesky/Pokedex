@@ -1,25 +1,63 @@
-.pokemon-name {
-  margin-top: 6px;
-  font-weight: 500;
-  text-transform: capitalize;
+/* ===== GRID TIPO TABLA ===== */
+
+.pokemon-grid {
+  border: 1px solid var(--ion-color-light-shade);
+  border-radius: 12px;
+  overflow: hidden;
 }
+
+/* Celda tipo tabla */
+.pokemon-cell {
+  border-right: 1px solid var(--ion-color-light-shade);
+  border-bottom: 1px solid var(--ion-color-light-shade);
+
+  padding: 12px 8px;
+  min-height: 140px;
+
+}
+
+/* Quitar borde derecho en mobile (3 columnas) */
+.pokemon-grid > ion-col:nth-child(3n) {
+  border-right: none;
+}
+
+/* Ajuste responsive: md+ (4 columnas) */
+@media (min-width: 768px) {
+  .pokemon-grid > ion-col:nth-child(3n) {
+    border-right: 1px solid var(--ion-color-light-shade);
+  }
+
+  .pokemon-grid > ion-col:nth-child(4n) {
+    border-right: none;
+  }
+}
+
+/* ===== CONTENIDO DE LA CELDA ===== */
 
 .pokemon-col {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
+/* Nombre */
+.pokemon-name {
+  margin-top: 4px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  text-transform: capitalize;
+  font-size: 0.95rem;
+}
+
+/* Tipos */
 .pokemon-types {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   justify-content: center;
   align-items: center;
 }
 
-.type-gif {
-  width: 50px;
-  height: 50px;
-}
+
 

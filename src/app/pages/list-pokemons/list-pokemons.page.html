@@ -1,32 +1,42 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>Pokemon</ion-title>
+    <ion-title>Pokémon</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-grid fixed>
-    <ion-row>
-      @for(pokemon of pokemons; track pokemon.id){
-        <ion-col size="4" size-md="3" class="pokemon-col">
-          <ion-img [src]="pokemon.sprite"/>
+    <ion-row class="pokemon-grid">
+      @for (pokemon of pokemons; track pokemon.id) {
+        <ion-col
+          size="4"
+          size-md="3"
+          class="pokemon-col pokemon-cell"
+        >
+          <ion-img
+            [src]="pokemon.sprite"
+            alt="pokemon sprite"
+          ></ion-img>
+
           <ion-text>
             <p class="pokemon-name">{{ pokemon.name }}</p>
           </ion-text>
-        <!--Type pokemon-->
+
+          <!-- Types -->
           <div class="pokemon-types">
             @for (type of pokemon.type; track type.name) {
               <ion-img
                 class="type-gif"
                 [src]="getTypeGifSrc(type.name)"
-                [alt]="'type ' + type">
-              </ion-img>
+                [alt]="'type ' + type.name"
+              ></ion-img>
             }
           </div>
         </ion-col>
       }
-      </ion-row>
+    </ion-row>
   </ion-grid>
+
   <ion-infinite-scroll (ionInfinite)="morePokemon($event)">
     <ion-infinite-scroll-content></ion-infinite-scroll-content>
   </ion-infinite-scroll>
