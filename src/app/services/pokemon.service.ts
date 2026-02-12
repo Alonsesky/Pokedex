@@ -11,6 +11,14 @@ export class PokemonService {
   private readonly URL_BASE = 'https://pokeapi.co/api/v2/pokemon';
   private nextUrl = `${this.URL_BASE}?limit=40&offset=0`
 
+  getPokemonId(id: number){
+    const options = {
+      url:`${this.URL_BASE}/${id}`,
+      params:{}
+    }
+    return CapacitorHttp.get(options).then((response:HttpResponse)=> this.processPokemon(response.data));
+  }
+
   async getPokemons(): Promise<IPokemon[]> {
     if (!this.nextUrl) return [];
 

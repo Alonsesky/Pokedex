@@ -1,6 +1,6 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>Pokémon</ion-title>
+    <ion-title class="ion-">Pokedex</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -12,6 +12,7 @@
           size="4"
           size-md="3"
           class="pokemon-col pokemon-cell"
+          (click)="goToDetail(pokemon)"
         >
           <ion-img
             [src]="pokemon.sprite"

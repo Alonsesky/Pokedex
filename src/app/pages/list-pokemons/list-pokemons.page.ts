@@ -1,5 +1,6 @@
 import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import {
   IonContent,
   IonHeader,
@@ -29,8 +30,9 @@ import { PokemonService } from 'src/app/services/pokemon.service';
 })
 export class ListPokemonsPage {
 
-  private pokemonService: PokemonService = inject(PokemonService)
-  private loadingCtrl: LoadingController = inject(LoadingController)
+  private pokemonService: PokemonService = inject(PokemonService);
+  private loadingCtrl: LoadingController = inject(LoadingController);
+  private router= inject(Router);
 
   public pokemons: IPokemon[] = [];
 
@@ -72,7 +74,9 @@ export class ListPokemonsPage {
     return `/assets/type-pokemon/${file}.gif`;
   }
 
-
+  goToDetail(pokemon: IPokemon){
+    this.router.navigate(['detail-pokemon', pokemon.id])
+  }
 
 
 }

@@ -1,20 +1,43 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, LoadingController, IonIcon, IonFabButton, IonFab } from '@ionic/angular/standalone';
+import { PokemonService } from 'src/app/services/pokemon.service';
+import { IPokemon } from 'src/app/models/pokemon.model';
+import {addIcons} from 'ionicons';
+import {arrowBackOutline} from 'ionicons/icons';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-detail-pokemon',
   templateUrl: './detail-pokemon.page.html',
   styleUrls: ['./detail-pokemon.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule]
+  imports: [ IonFab, IonFabButton, IonIcon, IonContent, CommonModule, FormsModule]
 })
-export class DetailPokemonPage implements OnInit {
+export class DetailPokemonPage {
 
-  constructor() { }
+  @Input() id!: number;
+  private  pokemonService :PokemonService = inject(PokemonService);
+  public pokemon!: IPokemon;
+  private loadingCtrl: LoadingController = inject(LoadingController);
+  private router: Router= inject(Router) ;
 
-  ngOnInit() {
+  constructor() {
+    addIcons({
+      arrowBackOutline,
+    })
+  }
+  async ionViewWillEnter(){
+    console.log(this.id);
+
+    this.pokemonService.getPokemonId(this.id).then((pokemon:IPokemon) => {
+      this.pokemon = pokemon;
+    });
   }
 
+
+  backToHome(){
+    this.router.navigateByUrl('/list-pokemons');
+  }
 }
