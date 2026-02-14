@@ -1,10 +1,61 @@
 
 <ion-content [fullscreen]="true" class="detail-content">
-  <pre>{{pokemon | json}}</pre>
+
   <ion-fab slot="fixed" vertical="top" horizontal="start">
     <ion-fab-button (click)="backToHome()">
       <ion-icon name="arrow-back-outline"></ion-icon>
     </ion-fab-button>
   </ion-fab>
+
+  @if(pokemon) {
+
+    <ion-card >
+      <ion-card-title class="center">{{pokemon.name}}</ion-card-title>
+      <ion-card-header>
+        <img [alt]="pokemon.name" [src]="pokemon.sprite"/>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-grid fixed>
+          <ion-row>
+            <ion-col size="12">
+
+            </ion-col>
+          </ion-row>
+          <ion-row class="stats-row">
+            <ion-col size="6">
+              <div class="stat-box">
+                <div class="stat-label">Altura</div>
+                <div class="stat-value">{{ pokemon.height }}m</div>
+              </div>
+            </ion-col>
+
+            <ion-col size="6">
+              <div class="stat-box">
+                <div class="stat-label">Peso</div>
+                <div class="stat-value">{{ pokemon.weight }}kg</div>
+              </div>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12">
+                <div class="pokemon-types">
+                  @for (type of pokemon.type; track type.name) {
+                    <ion-img
+                      class="type-gif"
+                      [src]="getTypeGifSrc(type.name)"
+                      [alt]="'type ' + type.name"
+                    ></ion-img>
+                  }
+                </div>
+              </ion-col>
+
+
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+
+  }
 </ion-content>
 

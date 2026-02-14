@@ -6,3 +6,74 @@ ion-fab-button {
   --box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
   --color: rgb(0, 0, 0);
 }
+
+ion-card {
+  --background: rgb(253, 48, 48);
+  --color: white:
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+ion-card-title {
+  text-align: center;
+  text-transform: capitalize;
+  padding-top: 15px;
+}
+
+ion-card-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+ion-card-header img {
+  width: 300px;
+  height: 300px;
+}
+
+ion-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stats-row {
+  margin-top: 8px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 10px;
+  border-radius: 14px;
+
+  background: rgba(0, 0, 0, 0.05); // se adapta bien en claro
+}
+
+.stat-label {
+  font-size: 1rem;
+  opacity: 0.75;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Tipos */
+.pokemon-types {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+}
+
+.type-gif {
+  width: 70px;
+  height: 70px;
+}

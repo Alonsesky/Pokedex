@@ -1,7 +1,7 @@
 import { Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, LoadingController, IonIcon, IonFabButton, IonFab } from '@ionic/angular/standalone';
+import { IonContent, LoadingController, IonIcon, IonFabButton, IonFab, IonCardContent, IonCardHeader, IonCardTitle, IonCard, IonGrid, IonCol, IonRow, IonImg } from '@ionic/angular/standalone';
 import { PokemonService } from 'src/app/services/pokemon.service';
 import { IPokemon } from 'src/app/models/pokemon.model';
 import {addIcons} from 'ionicons';
@@ -13,7 +13,7 @@ import { Router } from '@angular/router';
   templateUrl: './detail-pokemon.page.html',
   styleUrls: ['./detail-pokemon.page.scss'],
   standalone: true,
-  imports: [ IonFab, IonFabButton, IonIcon, IonContent, CommonModule, FormsModule]
+  imports: [IonImg, IonRow, IonCol, IonGrid, IonCard, IonCardTitle, IonCardHeader, IonCardContent,  IonFab, IonFabButton, IonIcon, IonContent, CommonModule, FormsModule]
 })
 export class DetailPokemonPage {
 
@@ -39,5 +39,10 @@ export class DetailPokemonPage {
 
   backToHome(){
     this.router.navigateByUrl('/list-pokemons');
+  }
+
+  getTypeGifSrc(type: string): string {
+    const file = (type ?? '').toLowerCase().trim();
+    return `/assets/type-pokemon/${file}.gif`;
   }
 }
