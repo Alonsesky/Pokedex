@@ -72,5 +72,17 @@ ion-title {
   align-items: center;
 }
 
+.transparent-header {
+  --background: transparent;
+}
+
+.transparent-header ion-toolbar {
+  --background: transparent;
+  --border-color: transparent;
+  --box-shadow: none;
+  backdrop-filter: none;
+}
+
+
 
 

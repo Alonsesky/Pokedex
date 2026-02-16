@@ -77,3 +77,15 @@ ion-col {
   width: 70px;
   height: 70px;
 }
+
+/**/
+.transparent-header {
+  --background: transparent;
+}
+
+.transparent-header ion-toolbar {
+  --background: transparent;
+  --border-color: transparent;
+  --box-shadow: none;
+  backdrop-filter: none;
+}
